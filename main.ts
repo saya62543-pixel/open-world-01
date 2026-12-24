@@ -1,12 +1,12 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Emberfall Vale — Lantern Courier (Node 22, standard library only): an original open-world
+// canvas game in game/, plain static files a desktop browser loads offline (game/index.html and
+// its ES modules, no library and no network request). Cross a 3400x2500 vale on foot, by horse
+// cart, bicycle or sailboat, following a six-quest lantern chain between eight named landmarks
+// with a labelled minimap, dashed route, quest panel, NPC dialogue, day/night cycle and
+// procedural WebAudio. This program hands the game in: it copies game/ and screenshots/ from
+// beside this file to /output and writes /output/dossier.json, the summary the judge reads,
+// with the vendored make.fun library. The four screenshots in screenshots/ (the first by name
+// is the cover) are real headless-Chromium renders of the game's own code.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -21,6 +21,16 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+// Entry identity for the dossier run: title, world size and the quest chain the screenshots show.
+const entry = {
+  title: 'Emberfall Vale — Lantern Courier',
+  world: { width: 3400, height: 2500 },
+  landmarks: ['Emberfall Village', 'Old Windmill', 'Pinewood Camp', 'Riverbend Dock', 'Mist Lake Shrine', 'Coral Beach', 'Stone Arch', 'Sunspire Peak'],
+  vehicles: ['horse cart', 'brass bicycle', 'sailboat'],
+  quests: 6,
+} as const;
+console.log(`${entry.title}: ${entry.world.width}x${entry.world.height} vale, ${entry.landmarks.length} landmarks, ${entry.quests} lantern quests, vehicles: ${entry.vehicles.join(', ')}`);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
